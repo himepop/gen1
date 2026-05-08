@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>brb — Fanfiction Tropes Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="browser" aria-label="Fanfiction tropes generator">
+      <header class="window-top">
+        <div class="tabs">
+          <div class="tab active"></div>
+          <div class="tab"></div>
+          <div class="tab"></div>
+        </div>
+        <div class="window-actions" aria-hidden="true">
+          <span>─</span><span>▣</span><span>×</span>
+        </div>
+      </header>
+
+      <nav class="toolbar" aria-label="browser controls">
+        <button class="icon-btn" type="button" aria-label="Back">←</button>
+        <button class="icon-btn" type="button" aria-label="Forward">→</button>
+        <button class="icon-btn" id="refreshBtn" type="button" aria-label="Generate again">↻</button>
+        <div class="address" aria-label="address bar">fanfic://tropes/generator</div>
+        <button class="heart" id="favoriteBtn" type="button" aria-label="Save current prompt">♥</button>
+      </nav>
+
+      <div class="content-grid">
+        <aside class="sidebar">
+          <button class="scroll-arrow" type="button">⌃</button>
+          <div class="scroll-track"><div class="scroll-thumb"></div></div>
+          <button class="scroll-arrow" type="button">⌄</button>
+        </aside>
+
+        <section class="screen">
+          <h1>brb</h1>
+          <p class="status">oh, laura is taking a short break.<br>normal service will resume on 18/8.</p>
+
+          <div class="controls">
+            <label>
+              vibe
+              <select id="categorySelect">
+                <option value="Any">Any trope</option>
+              </select>
+            </label>
+            <label>
+              trope count
+              <input id="countInput" type="number" min="1" max="8" value="4">
+            </label>
+          </div>
+
+          <button class="generate" id="generateBtn" type="button">generate fic prompt</button>
+
+          <article class="card">
+            <p class="eyebrow">your randomized prompt</p>
+            <h2 id="promptTitle">click generate to begin</h2>
+            <ul id="tropeList"></ul>
+            <p id="promptText" class="prompt-copy">Pick a vibe, hit generate, and let the trope machine do its thing.</p>
+          </article>
+
+          <section class="saved-wrap">
+            <h3>saved prompts</h3>
+            <div id="savedList" class="saved-list"></div>
+          </section>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <template id="savedTemplate">
+    <button class="saved-item" type="button"></button>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
